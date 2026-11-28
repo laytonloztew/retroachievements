@@ -55,8 +55,8 @@ kantoBadges_addr = s(0x93)
 function johtoBadgeObtained(f) => bit(f%8, johtoBadges_addr + f/8)
 function kantoBadgeObtained(f) => bit((f-8)%8, kantoBadges_addr + (f-8)/8)
 
-function sumJBadges() => sum_of(range(0,8), f => johtoBadgeObtained(f))
-function sumKBadges() => sum_of(range(8,16), f => kantoBadgeObtained(f))
+function sumJBadges() => sum_of(range(0,7), f => johtoBadgeObtained(f))
+function sumKBadges() => sum_of(range(8,15), f => kantoBadgeObtained(f))
 function sumBadges() => sumJBadges() + sumKBadges()
 
 function igtHours() => word(s(0x96))
@@ -12270,7 +12270,7 @@ MAP_ITEMS = {
     MAP_ROUTE_27: [ // Route 27 / R27
     8181,
     8182,
-    8183,
+    //8183,
 	1117,
     1118,
     1293,
@@ -12282,13 +12282,13 @@ MAP_ITEMS = {
     ],
     
     MAP_ROUTE_29: [ // Route 29 / R29
-    8001,
+    //8001,
 	1081,
     ],
     
     MAP_ROUTE_30: [ // Route 30 / R30
     8002,
-    8001,
+    //8001,
 	1056,
     1088,
     ],
@@ -12311,7 +12311,7 @@ MAP_ITEMS = {
     MAP_ROUTE_34: [ // Route 34 / R34
     8007,
     8008,
-    8009,
+    //8009,
 	1087,
     1274,
     ],
@@ -12337,7 +12337,7 @@ MAP_ITEMS = {
     8098,
     8135,
     8136,
-    8137,
+    //8137,
 	1279,
     ],
     
@@ -12361,7 +12361,7 @@ MAP_ITEMS = {
     
     MAP_ROUTE_45: [ // Route 45 / R45
     8101,
-    8230,
+    //8230,
 	1212,
     1213,
     1214,
@@ -12409,7 +12409,7 @@ MAP_ITEMS = {
     ],
     
     MAP_CINNABAR_ISLAND: [ // Cinnabar Island / T09
-    8114,
+    //8114,
     8166,
     8167,
 	1236,
@@ -13102,7 +13102,7 @@ MAP_ITEMS = {
     ],
 	
     MAP_MOUNT_MOON_SQUARE_CLEFAIRY_EVENT: [ // Mt. Moon / D02R0104
-    8196,
+    //8196,
 	//664,
     ],
     
@@ -13324,9 +13324,9 @@ function achLoanSpearowReward() => inGame() &&
         var(VAR_LOAN_SPEAROW) == 5 &&
         prev(var(VAR_LOAN_SPEAROW)) < 5
 
-function achEffortRibbion() => inGame() &&
+function achEffortRibbon() => inGame() &&
         currMapID() == MAP_BLACKTHORN_EAST_HOUSE &&
-        has_changed(word(s(0xae))) &&
+        any_of(range(0,5), i => has_changed(word(s(0xae + (i * 0xec))))) &&
         ptr(REGION_PTR_ADDR,[0x00,0xc28f8],dword) != 0 &&
         ptr(REGION_PTR_ADDR,[0x00,0xc28f8,0x10],dword) != 0 &&
         ptr(REGION_PTR_ADDR,[0x00,0xc28f8,0x10,0x0c],dword) != 0 &&
@@ -14110,7 +14110,7 @@ MAP_ROUTE_35, // Route 35 / R35 [ev36]
 MAP_ROUTE_36, // Route 36 / R36 [ev37]
 MAP_POKEATHLON_DOME, // Pokeathlon Dome / D49
 MAP_NATIONAL_PARK, // National Park / D22R0101 [ev93]
-MAP_NATIONAL_PARK_BUG_CATCHING_CONTEST, // National Park / D22R0102 [ev440]
+//MAP_NATIONAL_PARK_BUG_CATCHING_CONTEST, // National Park / D22R0102 [ev440]
 ])],
 ["A Historical Collection","Find every item and hidden item in Ecruteak City, the Burned Tower, Route 38, and Route 39",3,achItemsFound([
 MAP_ECRUTEAK, // Ecruteak City / T27
@@ -14237,7 +14237,7 @@ MAP_ROUTE_3, // Route 3 / R03 [ev8]
 MAP_ROUTE_4, // Route 4 / R04 [ev9]
 MAP_MOUNT_MOON, // Mt. Moon / D02R0101
 MAP_MOUNT_MOON_SQUARE, // Mt. Moon / D02R0103
-MAP_MOUNT_MOON_SQUARE_CLEFAIRY_EVENT, // Mt. Moon / D02R0104 [ev465]
+//MAP_MOUNT_MOON_SQUARE_CLEFAIRY_EVENT, // Mt. Moon / D02R0104 [ev465]
 ])],
 ["Robbing Bees Blind","Find every item and hidden item in Viridian City, Viridian Forest, and Route 2",3,achItemsFound([
 MAP_VIRIDIAN, // Viridian City / T02
@@ -14363,7 +14363,7 @@ MAP_CERULEAN_CAVE_B1F, // Cerulean Cave / D03R0103 [ev406]
 ["Knocking on the Fourth Wall","Obtain GB Sounds from a Game Freak's Sound Designer in Celadon City",2,achGetKeyItem(0x1f6)],
 ["Fortune Strikes Again and Again","Obtain Lucky Punch from showing a lady on Route 14 a Chansey",3,achFlagAnyMap(FLAG_GOT_LUCKY_PUNCH_FROM_ROUTE_14_WOMAN)],
 ["Bothering the Local Wild Life Just Trying to Sleep","Wake up the Snorlax on Route 11",3,achWakeSnorlax()],
-["No Pain No Gain","Obtain an Effort Ribbon from a woman in Blackthorn City",3,achEffortRibbion()],
+["No Pain No Gain","Obtain an Effort Ribbon from a woman in Blackthorn City",3,achEffortRibbon()],
 ["Return of the Technical Machines","Obtain TM27 Return from showing a lady in Goldenrod Department Store a high friendship Pokémon on Sunday",3,achFlagAnyMap(FLAG_GOT_TM27_FROM_DEPARTMENT_LADY)],
 ["Scary Roar","Obtain TM05 Roar from a man on Route 32",2,achFlagAnyMap(FLAG_GOT_TM05_FROM_ROUTE_32_MAN)],
 ["What Type Will It Be?","Obtain TM10 Hidden Power from a man at the Lake of Rage",2,achFlagAnyMap(FLAG_GOT_TM10_FROM_LAKE_OF_RAGE_MAN)],
