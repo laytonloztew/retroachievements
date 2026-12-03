@@ -1,6 +1,8 @@
 // ~Homebrew~ Taiyaki Fabulous Test Kitchen
 // #ID = 48021
 
+premium_set = achievement_set("Premium Ship",type="SPECIALTY",id=49421,game_id=49433) // does not work with RATools, fix later
+
 function has_increased(addr) => addr > prev(addr)
 function has_decreased(addr) => addr < prev(addr)
 function has_changed(addr) => addr != prev(addr)
@@ -876,8 +878,12 @@ function nonoSize() => word(0x00cd15)
 
 function puzzleSolved(f) => bitflag(0xcd17,f)
 
-function debugCheck() => word(var_addr(VAR_GOTDEBUGROOM))
-function cheatProtection() => debugCheck() == 0
+function debugCheck() => word(var_addr(VAR_GOTDEBUGROOM)) 
+
+function cheatProtection() => //debugCheck() == 0 // removed, causing issues with players accidentally enabling
+word(var_addr(VAR_GOTDEVKEY)) == 0 &&
+word(var_addr(VAR_GOTDEVWAND)) == 0
+
 function achItemInMap(item, map) => inGame() && isInScene(map) && has_increased(bitflag(var_addr(VAR_GOTPROGRESS), item)) && cheatProtection()
 
 function totalPuzzlesTally() => word(var_addr(VAR_NONOVARTALLY))
@@ -1151,7 +1157,6 @@ achievement(
     trigger = achPuzzlesSolved([172,188,220,236,92,108,124,140,156,332,348,364,380,396,12,28,44,60,76,252,268,284,300,316,13,29,45,61,77,93,109,125,141,157,173,189,221,237,253,269,285,301,317,333,349,365,381,397,204,205])
 )
 
-premium_set = achievement_set("Premium Ship",type="Specialty",id=49421,game_id=49433)
 function achPlusCinnableInMap(i, map) => inGame() && isPlus() && sceneIs(VER_PAID, map) && gotCinnable(i) && cheatProtection()
 
 achievement(
