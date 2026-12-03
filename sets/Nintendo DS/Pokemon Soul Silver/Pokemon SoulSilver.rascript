@@ -206,10 +206,8 @@ function battleMonItem(i) => word(battleMonAddr(i) + 0x78)
 function battleMonGender(i) => low4(battleMonAddr(i) + 0x7e)
 
 function achGetItemFromPokemon(species_id, item_id) => inBattle() && 
-        
         !isTrainerBattle() && 
         battleMonSpecies(1) == species_id + 1 &&
-        
         ( 
             (trigger_when(battleCaught()) && battleMonItem(1) == item_id)
             ||
@@ -220,11 +218,9 @@ function achGetItemFromPokemon(species_id, item_id) => inBattle() &&
         )
         
 
-
-
 function achTrainerDefeated(trainer_ids) => inBattle() && isTrainerBattle() && battleWon() && any_of(trainer_ids, t => 
             battleTrainer() == t
-        ) && __ornext(currMapID() < MAP_BATTLE_TOWER || currMapID() > MAP_BATTLE_TOWER_PARTNER_ROOM)
+        ) && __ornext(currMapID() < MAP_BATTLE_TOWER || currMapID() > MAP_BATTLE_FRONTIER_BATTLE_ARCADE)
 
 function achPayDayAmulet() => inBattle() && has_increased(paydayCount()) && prizeMoneyValue() == 2
 
