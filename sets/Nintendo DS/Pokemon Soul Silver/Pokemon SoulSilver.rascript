@@ -13356,6 +13356,7 @@ function achHallOfFame() => currentOverlayID(0) == OV_HALLOFFAME &&
         currMapID() == MAP_POKEMON_LEAGUE_HALL_OF_FAME
 
 function achHerbShop() => inGame() &&
+        currMapID() == MAP_GOLDENROD_TUNNEL_B1F &&
         has_decreased(money()) &&
         posY() <= 31 &&
         posY() >= 25
