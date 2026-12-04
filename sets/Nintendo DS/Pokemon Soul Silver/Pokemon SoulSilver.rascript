@@ -208,6 +208,7 @@ function battleMonGender(i) => low4(battleMonAddr(i) + 0x7e)
 function achGetItemFromPokemon(species_id, item_id) => inBattle() && 
         !isTrainerBattle() && 
         battleMonSpecies(1) == species_id + 1 &&
+        __ornext(battleMonItem(1) == item_id || prev(battleMonItem(1)) == item_id) &&
         ( 
             (trigger_when(battleCaught()) && battleMonItem(1) == item_id)
             ||
