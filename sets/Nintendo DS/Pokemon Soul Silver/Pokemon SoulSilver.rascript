@@ -11550,7 +11550,7 @@ MAP_TRAINERS = {
     MAP_SS_AQUA_B1F: [ // S.S. Aqua / P01R0307 [ev300]
     //139, // Picknicker Debra
     //239, // Sailor Jeff
-    242, // Juggler Fritz
+    //242, // Juggler Fritz
     128, // Fisherman Jonah
     240, // Sailor Garrett
     339, // Black Belt Wai
