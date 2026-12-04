@@ -11237,8 +11237,8 @@ MAP_TRAINERS = {
     ],
     
     MAP_OLIVINE_LIGHTHOUSE_4F: [ // Lighthouse / D27R0105 [ev209]
-    215, // Lass Connie
-    37, // Gentleman Preston
+    //215, // Lass Connie //missable
+    //37, // Gentleman Preston //missable
     ],
     
     MAP_OLIVINE_LIGHTHOUSE_5F: [ // Lighthouse / D27R0106 [ev210]
