@@ -195,6 +195,7 @@ BATTLE_TYPE_BUG_CONTEST = 12
 function battleTypeAddr() => heap(HEAP_ID_BATTLE) + 0x4C
 function isTrainerBattle() => bit(BATTLE_TYPE_TRAINER,battleTypeAddr()) == 1
 function isDoubleBattle() => bit(BATTLE_TYPE_DOUBLES,battleTypeAddr()) == 1
+function isSafariBattle() => bit(BATTLE_TYPE_SAFARI,battleTypeAddr()) == 1
 
 function totalTurns() => ptr(battleContextPtr(), [0x150],dword)
 function paydayCount() => ptr(battleContextPtr(), [0x14c],dword)
@@ -13868,13 +13869,10 @@ function achMomFocusSash() => inGame() &&
             prev(momGiftQueueItem(0)) == 0x113 &&
             momNormalGiftFlag(8) == 1
 
-
-function inSafariZone() => currMapID() >= MAP_SAFARI_ZONE_01 && currMapID() <= MAP_SAFARI_ZONE_14
-
 function achSafariCatch(species_id) => inBattle() && 
         !isTrainerBattle() &&
         battleCaught() && 
-        inSafariZone() && 
+        isSafariBattle() && 
         battleMonSpecies(1) == species_id + 1
 
 function achPorygonPurchase() => inGame() &&
@@ -13993,7 +13991,7 @@ rich_presence_conditional_display(inGame() && isActiveOverlay(0) && currentOverl
 )
 
 // Wild Battle
-rich_presence_conditional_display(inGame() && isActiveOverlay(0) && currentOverlayID(0) == OV_BATTLE,"⚔️{2} {6}Lv{4} vs {3} {7}Lv{5} 🗺️{1} 🎖️{8} 🔴{10} 👁️{11} 🕒{9}",
+rich_presence_conditional_display(inGame() && isActiveOverlay(0) && currentOverlayID(0) == OV_BATTLE && !isSafariBattle(),"⚔️{2} {6}Lv{4} vs {3} {7}Lv{5} 🗺️{1} 🎖️{8} 🔴{10} 👁️{11} 🕒{9}",
     rp_battle_trainer,
     rp_field_map,
     rp_battle_species(0),
