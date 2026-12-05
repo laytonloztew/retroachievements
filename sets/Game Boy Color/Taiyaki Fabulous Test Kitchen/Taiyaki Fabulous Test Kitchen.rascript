@@ -901,7 +901,7 @@ PLUS_LOOKUP = {
 }
 
 DEBUG_LOOKUP = {
-    1: " [DEBUG ACTIVATED, ACHIEVEMENTS DISABLED]"
+    1: " [DEBUG]"
 }
 
 rp_scene_free = rich_presence_lookup("AreaFree", currentScene(), SCENE_NAMES_FREE)
