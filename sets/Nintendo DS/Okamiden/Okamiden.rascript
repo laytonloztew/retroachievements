@@ -64,6 +64,19 @@ MapLookup = {
     0x0507: "Yakushi Village Upper Lv. (Dr. Redbeard's House)",
     0x0508: "Yakushi Village Upper Lv. (Dr. Redbeard's House)",
     0x4602: "Deity Cutscene", //TODO: location name? Use this to detect meeting deitys?
+    0x0302: "Home of the Nameless Man",
+    0x0401: "Hana Valley",
+    0x0402: "Hana Valley",
+    0x0403: "Hana Valley",
+    0x0404: "Hana Valley",
+    0x0405: "Hana Valley",
+    0x0406: "Hana Valley",
+    0x0407: "Hana Valley",
+    0x0408: "Hana Valley",
+    0x0409: "Hana Valley",
+    0x040a: "Hana Valley",
+    0x4603: "Hana Valley", //Boss End Cutscene
+    0x1f04: "Shinshu Field", //underground
 }
 
 rich_presence_conditional_display(inGame(),"🗺️{0} ({1} {2}) ",
@@ -73,3 +86,31 @@ rich_presence_value("SubMap", subMapID())
 )
 
 rich_presence_display("Loading...")
+
+
+function techniqueFlag(f) => bit(f%8, 0x0100010c + f/8)
+
+achievement(
+    title = "Blooming Bonds", points = 0,
+    description = "Learn the Bloom technique",
+    trigger = unless(!inGame()) && (once(once(once(once(once((once(mapID() == 70)) && subMapID() == 2) &&
+                  bit7(0x100010C) > prev(bit7(0x100010C))) &&
+                  mapID() != 70) &&
+                  mapID() == 70) &&
+                  subMapID() == 2) &&
+                  mapID() != 70
+              ) && prev(mapID()) == 70 &&
+              prev(subMapID()) == 2 && unless(mapID() != 70 && prior(mapID() != 70))
+)
+
+
+/*
+
+Sunrise
+Rejuvenation    [Barking up the Right Tree]
+Guidance
+Power Slash
+Bloom           [Blooming Bonds]
+
+
+*/
