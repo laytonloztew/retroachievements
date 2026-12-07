@@ -45,6 +45,8 @@ function s(offset) => ptr(REGION_PTR_ADDR,[0x00,0xC09C8,offset],acc_addr)
 function s2(offset) => ptr(REGION_PTR_ADDR_2,[0x00,0xC09C8,offset],acc_addr)
 function save_ptr() => ptr(REGION_PTR_ADDR,[0x00,0xC09C8],dword)
 
+function mac_address() => dword(s(0x18))
+
 function money() => dword(s(0x88))
 
 function coins() => word(s(0x94))
@@ -78,7 +80,8 @@ function pkmnCaughtGroup(g) => sum_of(g, p => pkmnCaught(p))
 function currentOverlayID(index) => dword(r(0xBF590 + (index * 8)))
 function isActiveOverlay(index) => dword(r(0xBF594 + (index * 8))) == 1
 
-function inGame() => tbyte(REGION_PTR_ADDR) != 0 && hasnt_changed(tbyte(REGION_PTR_ADDR)) && dword(r(0xbfd24)) != 0 && currentOverlayID(0) != 0 && currentOverlayID(0) != OV_INTRO_TITLE && currentOverlayID(0) != OV_MAINMENU
+function mac_check() => mac_address() != 0 && hasnt_changed(mac_address())
+function inGame() => mac_check() && tbyte(REGION_PTR_ADDR) != 0 && hasnt_changed(tbyte(REGION_PTR_ADDR)) && dword(r(0xbfd24)) != 0 && currentOverlayID(0) != 0 && currentOverlayID(0) != OV_INTRO_TITLE && currentOverlayID(0) != OV_MAINMENU
 function inBattle() => inGame() && currentOverlayID(0) == OV_BATTLE
 
 OV_WIFISETTINGS = 0
@@ -13290,7 +13293,7 @@ function specialVar(i) => ptr(REGION_PTR_ADDR,[0x00,0xc28f8,0x10,0x0c,0x8c + (i 
 
 function bugContestScore(i) => ptr(bugContestPtrAddr,[0x00,0x72 + (0x0c * i)],word)
 
-function achWonBugContest() => bugContestDone() && 
+function achWonBugContest() => mac_check() && bugContestDone() && 
         flag(FLAG_WON_THIS_BUG_CONTEST) == 1
 
 function cameraTargetX() => ptr(REGION_PTR_ADDR,[0x00,0xc28f8,0x24,0x54,0x00],dword)
@@ -13349,7 +13352,7 @@ function achVoltorbLevelBeat(level) => inGame() &&
         voltorbOutcome() == ROUND_OUTCOME_WON && 
         prev(voltorbOutcome()) == ROUND_OUTCOME_NONE
 
-function achHallOfFame() => currentOverlayID(0) == OV_HALLOFFAME &&
+function achHallOfFame() => mac_check() && currentOverlayID(0) == OV_HALLOFFAME &&
         has_changed(currentOverlayID(0)) &&
         currMapID() == MAP_POKEMON_LEAGUE_HALL_OF_FAME
 
@@ -13493,7 +13496,7 @@ function achPlates() => unless(!inGame()) &&
         measured(var(VAR_PLATE_COUNTER) == 16, when=inGame()) &&
         prev(var(VAR_PLATE_COUNTER)) == 15
 
-function berrySlot(i) => word(s(0xc14 + (i * 2)))
+function berrySlot(i) => word(s(0xc14 + (i * 4)))
 
 function achAllBerries() => unless(!inGame()) &&
         unless(save_ptr() != prev(save_ptr())) &&
@@ -13687,7 +13690,7 @@ function achAllBerries() => unless(!inGame()) &&
 function achAllFashion() => unless(!inGame()) &&
         unless(save_ptr() != prev(save_ptr())) &&
         unless(tbyte(REGION_PTR_ADDR) != prev(tbyte(REGION_PTR_ADDR))) && 
-        measured(tally(110, once(low4(s(0x3F74)) > 0),
+        measured(tally(111, once(low4(s(0x3F74)) > 0),
                   once(high4(s(0x3f74)) > 0), once(low4(s(0x3F75)) > 0),
                   once(high4(s(0x3F75)) > 0), once(low4(s(0x3F76)) > 0),
 once(high4(s(0x3F76)) > 0), once(low4(s(0x3F77)) > 0),
@@ -13742,120 +13745,125 @@ once(byte(s(0x3FA1)) < 18), once(byte(s(0x3FA2)) < 18),
 once(byte(s(0x3FA3)) < 18), once(byte(s(0x3FA4)) < 18),
 once(byte(s(0x3FA5)) < 18), once(byte(s(0x3FA6)) < 18),
 once(byte(s(0x3FA7)) < 18), once(byte(s(0x3FA8)) < 18),
-once(byte(s(0x3FA9)) < 18))
-) && tally(109, once(low4(s(0x3F74)) > 0),
-                  once(high4(s(0x3f74)) > 0), once(low4(s(0x3F75)) > 0),
-                  once(high4(s(0x3F75)) > 0), once(low4(s(0x3F76)) > 0),
-once(high4(s(0x3F76)) > 0), once(low4(s(0x3F77)) > 0),
-once(high4(s(0x3F77)) > 0), once(low4(s(0x3F78)) > 0),
-once(high4(s(0x3F78)) > 0), once(low4(s(0x3F79)) > 0),
-once(high4(s(0x3F79)) > 0), once(low4(s(0x3F7A)) > 0),
-once(high4(s(0x3F7A)) > 0), once(low4(s(0x3F7B)) > 0),
-once(high4(s(0x3F7B)) > 0), once(low4(s(0x3F7C)) > 0),
-once(high4(s(0x3F7C)) > 0), once(low4(s(0x3F7D)) > 0),
-once(high4(s(0x3F7D)) > 0), once(low4(s(0x3F7E)) > 0),
-once(high4(s(0x3F7E)) > 0), once(low4(s(0x3F7F)) > 0),
-once(high4(s(0x3F7F)) > 0), once(low4(s(0x3F80)) > 0),
-once(high4(s(0x3F80)) > 0), once(low4(s(0x3F81)) > 0),
-once(high4(s(0x3F81)) > 0), once(low4(s(0x3F82)) > 0),
-once(high4(s(0x3F82)) > 0), once(low4(s(0x3F83)) > 0),
-once(high4(s(0x3F83)) > 0), once(low4(s(0x3F84)) > 0),
-once(high4(s(0x3F84)) > 0), once(low4(s(0x3F85)) > 0),
-once(high4(s(0x3F85)) > 0), once(low4(s(0x3F86)) > 0),
-once(high4(s(0x3F86)) > 0), once(low4(s(0x3F87)) > 0),
-once(high4(s(0x3F87)) > 0), once(low4(s(0x3F88)) > 0),
-once(high4(s(0x3F88)) > 0), once(low4(s(0x3F89)) > 0),
-once(high4(s(0x3F89)) > 0), once(low4(s(0x3F8A)) > 0),
-once(high4(s(0x3F8A)) > 0), once(low4(s(0x3F8B)) > 0),
-once(high4(s(0x3F8B)) > 0), once(low4(s(0x3F8C)) > 0),
-once(high4(s(0x3F8C)) > 0), once(low4(s(0x3F8D)) > 0),
-once(high4(s(0x3F8D)) > 0), once(low4(s(0x3F8E)) > 0),
-once(high4(s(0x3F8E)) > 0), once(low4(s(0x3F8F)) > 0),
-once(high4(s(0x3F8F)) > 0), once(low4(s(0x3F90)) > 0),
-once(high4(s(0x3F90)) > 0), once(low4(s(0x3F91)) > 0),
-once(high4(s(0x3F91)) > 0), once(low4(s(0x3F92)) > 0),
-once(bit0(s(0x3F94)) == 1), once(bit1(s(0x3F94)) == 1),
-once(bit2(s(0x3F94)) == 1), once(bit3(s(0x3F94)) == 1),
-once(bit4(s(0x3F94)) == 1), once(bit5(s(0x3F94)) == 1),
-once(bit6(s(0x3F94)) == 1), once(bit7(s(0x3F94)) == 1),
-once(bit0(s(0x3F95)) == 1), once(bit1(s(0x3F95)) == 1),
-once(bit2(s(0x3F95)) == 1), once(bit3(s(0x3F95)) == 1),
-once(bit4(s(0x3F95)) == 1), once(bit5(s(0x3F95)) == 1),
-once(bit6(s(0x3F95)) == 1), once(bit7(s(0x3F95)) == 1),
-once(bit0(s(0x3F96)) == 1), once(bit1(s(0x3F96)) == 1),
-once(bit2(s(0x3F96)) == 1), once(bit3(s(0x3F96)) == 1),
-once(bit4(s(0x3F96)) == 1), once(bit5(s(0x3F96)) == 1),
-once(bit6(s(0x3F96)) == 1), once(bit7(s(0x3F96)) == 1),
-once(bit0(s(0x3F97)) == 1), once(bit1(s(0x3F97)) == 1),
-once(bit2(s(0x3F97)) == 1), once(bit3(s(0x3F97)) == 1),
-once(bit4(s(0x3F97)) == 1), once(bit5(s(0x3F97)) == 1),
-once(bit6(s(0x3F97)) == 1), once(bit7(s(0x3F97)) == 1),
-once(bit0(s(0x3F98)) == 1), once(bit1(s(0x3F98)) == 1),
-once(bit2(s(0x3F98)) == 1), once(byte(s(0x3F9C)) < 18),
-once(byte(s(0x3F9D)) < 18), once(byte(s(0x3F9E)) < 18),
-once(byte(s(0x3F9F)) < 18), once(byte(s(0x3FA0)) < 18),
-once(byte(s(0x3FA1)) < 18), once(byte(s(0x3FA2)) < 18),
-once(byte(s(0x3FA3)) < 18), once(byte(s(0x3FA4)) < 18),
-once(byte(s(0x3FA5)) < 18), once(byte(s(0x3FA6)) < 18),
-once(byte(s(0x3FA7)) < 18), once(byte(s(0x3FA8)) < 18),
-once(byte(s(0x3FA9)) < 18)
+once(byte(s(0x3FA9)) < 18),
+once(bit3(s(0x3F98)) == 1) // Flag
+)
+) && tally(110, once(prev(low4(s(0x3F74))) > 0),
+                  once(prev(high4(s(0x3f74))) > 0), once(prev(low4(s(0x3F75))) > 0),
+                  once(prev(high4(s(0x3F75))) > 0), once(prev(low4(s(0x3F76))) > 0),
+once(prev(high4(s(0x3F76))) > 0), once(prev(low4(s(0x3F77))) > 0),
+once(prev(high4(s(0x3F77))) > 0), once(prev(low4(s(0x3F78))) > 0),
+once(prev(high4(s(0x3F78))) > 0), once(prev(low4(s(0x3F79))) > 0),
+once(prev(high4(s(0x3F79))) > 0), once(prev(low4(s(0x3F7A))) > 0),
+once(prev(high4(s(0x3F7A))) > 0), once(prev(low4(s(0x3F7B))) > 0),
+once(prev(high4(s(0x3F7B))) > 0), once(prev(low4(s(0x3F7C))) > 0),
+once(prev(high4(s(0x3F7C))) > 0), once(prev(low4(s(0x3F7D))) > 0),
+once(prev(high4(s(0x3F7D))) > 0), once(prev(low4(s(0x3F7E))) > 0),
+once(prev(high4(s(0x3F7E))) > 0), once(prev(low4(s(0x3F7F))) > 0),
+once(prev(high4(s(0x3F7F))) > 0), once(prev(low4(s(0x3F80))) > 0),
+once(prev(high4(s(0x3F80))) > 0), once(prev(low4(s(0x3F81))) > 0),
+once(prev(high4(s(0x3F81))) > 0), once(prev(low4(s(0x3F82))) > 0),
+once(prev(high4(s(0x3F82))) > 0), once(prev(low4(s(0x3F83))) > 0),
+once(prev(high4(s(0x3F83))) > 0), once(prev(low4(s(0x3F84))) > 0),
+once(prev(high4(s(0x3F84))) > 0), once(prev(low4(s(0x3F85))) > 0),
+once(prev(high4(s(0x3F85))) > 0), once(prev(low4(s(0x3F86))) > 0),
+once(prev(high4(s(0x3F86))) > 0), once(prev(low4(s(0x3F87))) > 0),
+once(prev(high4(s(0x3F87))) > 0), once(prev(low4(s(0x3F88))) > 0),
+once(prev(high4(s(0x3F88))) > 0), once(prev(low4(s(0x3F89))) > 0),
+once(prev(high4(s(0x3F89))) > 0), once(prev(low4(s(0x3F8A))) > 0),
+once(prev(high4(s(0x3F8A))) > 0), once(prev(low4(s(0x3F8B))) > 0),
+once(prev(high4(s(0x3F8B))) > 0), once(prev(low4(s(0x3F8C))) > 0),
+once(prev(high4(s(0x3F8C))) > 0), once(prev(low4(s(0x3F8D))) > 0),
+once(prev(high4(s(0x3F8D))) > 0), once(prev(low4(s(0x3F8E))) > 0),
+once(prev(high4(s(0x3F8E))) > 0), once(prev(low4(s(0x3F8F))) > 0),
+once(prev(high4(s(0x3F8F))) > 0), once(prev(low4(s(0x3F90))) > 0),
+once(prev(high4(s(0x3F90))) > 0), once(prev(low4(s(0x3F91))) > 0),
+once(prev(high4(s(0x3F91))) > 0), once(prev(low4(s(0x3F92))) > 0),
+once(prev(bit0(s(0x3F94))) == 1), once(prev(bit1(s(0x3F94))) == 1),
+once(prev(bit2(s(0x3F94))) == 1), once(prev(bit3(s(0x3F94))) == 1),
+once(prev(bit4(s(0x3F94))) == 1), once(prev(bit5(s(0x3F94))) == 1),
+once(prev(bit6(s(0x3F94))) == 1), once(prev(bit7(s(0x3F94))) == 1),
+once(prev(bit0(s(0x3F95))) == 1), once(prev(bit1(s(0x3F95))) == 1),
+once(prev(bit2(s(0x3F95))) == 1), once(prev(bit3(s(0x3F95))) == 1),
+once(prev(bit4(s(0x3F95))) == 1), once(prev(bit5(s(0x3F95))) == 1),
+once(prev(bit6(s(0x3F95))) == 1), once(prev(bit7(s(0x3F95))) == 1),
+once(prev(bit0(s(0x3F96))) == 1), once(prev(bit1(s(0x3F96))) == 1),
+once(prev(bit2(s(0x3F96))) == 1), once(prev(bit3(s(0x3F96))) == 1),
+once(prev(bit4(s(0x3F96))) == 1), once(prev(bit5(s(0x3F96))) == 1),
+once(prev(bit6(s(0x3F96))) == 1), once(prev(bit7(s(0x3F96))) == 1),
+once(prev(bit0(s(0x3F97))) == 1), once(prev(bit1(s(0x3F97))) == 1),
+once(prev(bit2(s(0x3F97))) == 1), once(prev(bit3(s(0x3F97))) == 1),
+once(prev(bit4(s(0x3F97))) == 1), once(prev(bit5(s(0x3F97))) == 1),
+once(prev(bit6(s(0x3F97))) == 1), once(prev(bit7(s(0x3F97))) == 1),
+once(prev(bit0(s(0x3F98))) == 1), once(prev(bit1(s(0x3F98))) == 1),
+once(prev(bit2(s(0x3F98))) == 1), once(prev(byte(s(0x3F9C))) < 18),
+once(prev(byte(s(0x3F9D))) < 18), once(prev(byte(s(0x3F9E))) < 18),
+once(prev(byte(s(0x3F9F))) < 18), once(prev(byte(s(0x3FA0))) < 18),
+once(prev(byte(s(0x3FA1))) < 18), once(prev(byte(s(0x3FA2))) < 18),
+once(prev(byte(s(0x3FA3))) < 18), once(prev(byte(s(0x3FA4))) < 18),
+once(prev(byte(s(0x3FA5))) < 18), once(prev(byte(s(0x3FA6))) < 18),
+once(prev(byte(s(0x3FA7))) < 18), once(prev(byte(s(0x3FA8))) < 18),
+once(prev(byte(s(0x3FA9))) < 18),
+once(prev(bit3(s(0x3F98))) == 1) // Flag
               ) &&
-              never(tally(110, once(low4(s(0x3F74)) > 0),
-                  once(high4(s(0x3f74)) > 0), once(low4(s(0x3F75)) > 0),
-                  once(high4(s(0x3F75)) > 0), once(low4(s(0x3F76)) > 0),
-once(high4(s(0x3F76)) > 0), once(low4(s(0x3F77)) > 0),
-once(high4(s(0x3F77)) > 0), once(low4(s(0x3F78)) > 0),
-once(high4(s(0x3F78)) > 0), once(low4(s(0x3F79)) > 0),
-once(high4(s(0x3F79)) > 0), once(low4(s(0x3F7A)) > 0),
-once(high4(s(0x3F7A)) > 0), once(low4(s(0x3F7B)) > 0),
-once(high4(s(0x3F7B)) > 0), once(low4(s(0x3F7C)) > 0),
-once(high4(s(0x3F7C)) > 0), once(low4(s(0x3F7D)) > 0),
-once(high4(s(0x3F7D)) > 0), once(low4(s(0x3F7E)) > 0),
-once(high4(s(0x3F7E)) > 0), once(low4(s(0x3F7F)) > 0),
-once(high4(s(0x3F7F)) > 0), once(low4(s(0x3F80)) > 0),
-once(high4(s(0x3F80)) > 0), once(low4(s(0x3F81)) > 0),
-once(high4(s(0x3F81)) > 0), once(low4(s(0x3F82)) > 0),
-once(high4(s(0x3F82)) > 0), once(low4(s(0x3F83)) > 0),
-once(high4(s(0x3F83)) > 0), once(low4(s(0x3F84)) > 0),
-once(high4(s(0x3F84)) > 0), once(low4(s(0x3F85)) > 0),
-once(high4(s(0x3F85)) > 0), once(low4(s(0x3F86)) > 0),
-once(high4(s(0x3F86)) > 0), once(low4(s(0x3F87)) > 0),
-once(high4(s(0x3F87)) > 0), once(low4(s(0x3F88)) > 0),
-once(high4(s(0x3F88)) > 0), once(low4(s(0x3F89)) > 0),
-once(high4(s(0x3F89)) > 0), once(low4(s(0x3F8A)) > 0),
-once(high4(s(0x3F8A)) > 0), once(low4(s(0x3F8B)) > 0),
-once(high4(s(0x3F8B)) > 0), once(low4(s(0x3F8C)) > 0),
-once(high4(s(0x3F8C)) > 0), once(low4(s(0x3F8D)) > 0),
-once(high4(s(0x3F8D)) > 0), once(low4(s(0x3F8E)) > 0),
-once(high4(s(0x3F8E)) > 0), once(low4(s(0x3F8F)) > 0),
-once(high4(s(0x3F8F)) > 0), once(low4(s(0x3F90)) > 0),
-once(high4(s(0x3F90)) > 0), once(low4(s(0x3F91)) > 0),
-once(high4(s(0x3F91)) > 0), once(low4(s(0x3F92)) > 0),
-once(bit0(s(0x3F94)) == 1), once(bit1(s(0x3F94)) == 1),
-once(bit2(s(0x3F94)) == 1), once(bit3(s(0x3F94)) == 1),
-once(bit4(s(0x3F94)) == 1), once(bit5(s(0x3F94)) == 1),
-once(bit6(s(0x3F94)) == 1), once(bit7(s(0x3F94)) == 1),
-once(bit0(s(0x3F95)) == 1), once(bit1(s(0x3F95)) == 1),
-once(bit2(s(0x3F95)) == 1), once(bit3(s(0x3F95)) == 1),
-once(bit4(s(0x3F95)) == 1), once(bit5(s(0x3F95)) == 1),
-once(bit6(s(0x3F95)) == 1), once(bit7(s(0x3F95)) == 1),
-once(bit0(s(0x3F96)) == 1), once(bit1(s(0x3F96)) == 1),
-once(bit2(s(0x3F96)) == 1), once(bit3(s(0x3F96)) == 1),
-once(bit4(s(0x3F96)) == 1), once(bit5(s(0x3F96)) == 1),
-once(bit6(s(0x3F96)) == 1), once(bit7(s(0x3F96)) == 1),
-once(bit0(s(0x3F97)) == 1), once(bit1(s(0x3F97)) == 1),
-once(bit2(s(0x3F97)) == 1), once(bit3(s(0x3F97)) == 1),
-once(bit4(s(0x3F97)) == 1), once(bit5(s(0x3F97)) == 1),
-once(bit6(s(0x3F97)) == 1), once(bit7(s(0x3F97)) == 1),
-once(bit0(s(0x3F98)) == 1), once(bit1(s(0x3F98)) == 1),
-once(bit2(s(0x3F98)) == 1), once(byte(s(0x3F9C)) < 18),
-once(byte(s(0x3F9D)) < 18), once(byte(s(0x3F9E)) < 18),
-once(byte(s(0x3F9F)) < 18), once(byte(s(0x3FA0)) < 18),
-once(byte(s(0x3FA1)) < 18), once(byte(s(0x3FA2)) < 18),
-once(byte(s(0x3FA3)) < 18), once(byte(s(0x3FA4)) < 18),
-once(byte(s(0x3FA5)) < 18), once(byte(s(0x3FA6)) < 18),
-once(byte(s(0x3FA7)) < 18), once(byte(s(0x3FA8)) < 18),
-once(byte(s(0x3FA9)) < 18))
+              never(tally(111, once(prev(low4(s(0x3F74))) > 0),
+                  once(prev(high4(s(0x3f74))) > 0), once(prev(low4(s(0x3F75))) > 0),
+                  once(prev(high4(s(0x3F75))) > 0), once(prev(low4(s(0x3F76))) > 0),
+once(prev(high4(s(0x3F76))) > 0), once(prev(low4(s(0x3F77))) > 0),
+once(prev(high4(s(0x3F77))) > 0), once(prev(low4(s(0x3F78))) > 0),
+once(prev(high4(s(0x3F78))) > 0), once(prev(low4(s(0x3F79))) > 0),
+once(prev(high4(s(0x3F79))) > 0), once(prev(low4(s(0x3F7A))) > 0),
+once(prev(high4(s(0x3F7A))) > 0), once(prev(low4(s(0x3F7B))) > 0),
+once(prev(high4(s(0x3F7B))) > 0), once(prev(low4(s(0x3F7C))) > 0),
+once(prev(high4(s(0x3F7C))) > 0), once(prev(low4(s(0x3F7D))) > 0),
+once(prev(high4(s(0x3F7D))) > 0), once(prev(low4(s(0x3F7E))) > 0),
+once(prev(high4(s(0x3F7E))) > 0), once(prev(low4(s(0x3F7F))) > 0),
+once(prev(high4(s(0x3F7F))) > 0), once(prev(low4(s(0x3F80))) > 0),
+once(prev(high4(s(0x3F80))) > 0), once(prev(low4(s(0x3F81))) > 0),
+once(prev(high4(s(0x3F81))) > 0), once(prev(low4(s(0x3F82))) > 0),
+once(prev(high4(s(0x3F82))) > 0), once(prev(low4(s(0x3F83))) > 0),
+once(prev(high4(s(0x3F83))) > 0), once(prev(low4(s(0x3F84))) > 0),
+once(prev(high4(s(0x3F84))) > 0), once(prev(low4(s(0x3F85))) > 0),
+once(prev(high4(s(0x3F85))) > 0), once(prev(low4(s(0x3F86))) > 0),
+once(prev(high4(s(0x3F86))) > 0), once(prev(low4(s(0x3F87))) > 0),
+once(prev(high4(s(0x3F87))) > 0), once(prev(low4(s(0x3F88))) > 0),
+once(prev(high4(s(0x3F88))) > 0), once(prev(low4(s(0x3F89))) > 0),
+once(prev(high4(s(0x3F89))) > 0), once(prev(low4(s(0x3F8A))) > 0),
+once(prev(high4(s(0x3F8A))) > 0), once(prev(low4(s(0x3F8B))) > 0),
+once(prev(high4(s(0x3F8B))) > 0), once(prev(low4(s(0x3F8C))) > 0),
+once(prev(high4(s(0x3F8C))) > 0), once(prev(low4(s(0x3F8D))) > 0),
+once(prev(high4(s(0x3F8D))) > 0), once(prev(low4(s(0x3F8E))) > 0),
+once(prev(high4(s(0x3F8E))) > 0), once(prev(low4(s(0x3F8F))) > 0),
+once(prev(high4(s(0x3F8F))) > 0), once(prev(low4(s(0x3F90))) > 0),
+once(prev(high4(s(0x3F90))) > 0), once(prev(low4(s(0x3F91))) > 0),
+once(prev(high4(s(0x3F91))) > 0), once(prev(low4(s(0x3F92))) > 0),
+once(prev(bit0(s(0x3F94))) == 1), once(prev(bit1(s(0x3F94))) == 1),
+once(prev(bit2(s(0x3F94))) == 1), once(prev(bit3(s(0x3F94))) == 1),
+once(prev(bit4(s(0x3F94))) == 1), once(prev(bit5(s(0x3F94))) == 1),
+once(prev(bit6(s(0x3F94))) == 1), once(prev(bit7(s(0x3F94))) == 1),
+once(prev(bit0(s(0x3F95))) == 1), once(prev(bit1(s(0x3F95))) == 1),
+once(prev(bit2(s(0x3F95))) == 1), once(prev(bit3(s(0x3F95))) == 1),
+once(prev(bit4(s(0x3F95))) == 1), once(prev(bit5(s(0x3F95))) == 1),
+once(prev(bit6(s(0x3F95))) == 1), once(prev(bit7(s(0x3F95))) == 1),
+once(prev(bit0(s(0x3F96))) == 1), once(prev(bit1(s(0x3F96))) == 1),
+once(prev(bit2(s(0x3F96))) == 1), once(prev(bit3(s(0x3F96))) == 1),
+once(prev(bit4(s(0x3F96))) == 1), once(prev(bit5(s(0x3F96))) == 1),
+once(prev(bit6(s(0x3F96))) == 1), once(prev(bit7(s(0x3F96))) == 1),
+once(prev(bit0(s(0x3F97))) == 1), once(prev(bit1(s(0x3F97))) == 1),
+once(prev(bit2(s(0x3F97))) == 1), once(prev(bit3(s(0x3F97))) == 1),
+once(prev(bit4(s(0x3F97))) == 1), once(prev(bit5(s(0x3F97))) == 1),
+once(prev(bit6(s(0x3F97))) == 1), once(prev(bit7(s(0x3F97))) == 1),
+once(prev(bit0(s(0x3F98))) == 1), once(prev(bit1(s(0x3F98))) == 1),
+once(prev(bit2(s(0x3F98))) == 1), once(prev(byte(s(0x3F9C))) < 18),
+once(prev(byte(s(0x3F9D))) < 18), once(prev(byte(s(0x3F9E))) < 18),
+once(prev(byte(s(0x3F9F))) < 18), once(prev(byte(s(0x3FA0))) < 18),
+once(prev(byte(s(0x3FA1))) < 18), once(prev(byte(s(0x3FA2))) < 18),
+once(prev(byte(s(0x3FA3))) < 18), once(prev(byte(s(0x3FA4))) < 18),
+once(prev(byte(s(0x3FA5))) < 18), once(prev(byte(s(0x3FA6))) < 18),
+once(prev(byte(s(0x3FA7))) < 18), once(prev(byte(s(0x3FA8))) < 18),
+once(prev(byte(s(0x3FA9))) < 18),
+once(prev(bit3(s(0x3F98))) == 1) // Flag
+)
               ) /*&& never(byte(global_pointer_word() + 0x1CF888) == 0)*/
 
 
