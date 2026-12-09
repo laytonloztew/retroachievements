@@ -394,6 +394,38 @@ achievement(
               ) && cheatRerolls() == 0
 )
 
+NEGATIVE_CARDS = [
+2,  // Green Demon
+5,  // Health Drain
+9,  // Goomba Army
+10, // Bomb Rain
+11, // Mario Maker spam
+12, // High Gravity
+14, // Speed Down
+15, // Invisible
+17, // Button
+18, // Buttery
+19, // Reverse
+20, // Releasio
+21, // DS D-Pad
+22, // Squished
+24, // No Glasses
+25, // Sinusoidal
+26, // Cinematic
+27, // Quake
+31, // Walkies
+33, // Show Hitboxes
+35, // Hatless
+36, // Brittle
+37, // Delicate
+38, // Sonic Rings
+39, // Portrait
+41, // Dizzy
+44, // No Heal
+]
+
+function laminatedCardSlotIsNegative(i) => any_of(NEGATIVE_CARDS, c => laminatedCard(i) == c)
+
 achievement(
     title = "Severe Hangover", points = 10,
     description = "Complete any run with three laminated negative passive cards",
@@ -401,27 +433,9 @@ achievement(
     trigger = gRunActive() == 1 && trigger_when(starsObtained() == 17) && trigger_when(inHubWorld()) &&
               trigger_when(subMapID() == 1) && trigger_when(prev(gCourseCompleteCoinsEqual()) == 0) &&
               trigger_when(gCourseCompleteCoinsEqual() == 1) && cheatRerolls() == 0 &&
-              (laminatedCard(2) == 2 || laminatedCard(2) == 5 || laminatedCard(2) == 9 || laminatedCard(2) == 10 ||
-                  laminatedCard(2) == 11 || laminatedCard(2) == 12 || laminatedCard(2) == 14 || laminatedCard(2) == 15 ||
-                  laminatedCard(2) == 17 || laminatedCard(2) == 18 || laminatedCard(2) == 19 || laminatedCard(2) == 20 ||
-                  laminatedCard(2) == 21 || laminatedCard(2) == 22 || laminatedCard(2) == 24 || laminatedCard(2) == 25 ||
-                  laminatedCard(2) == 26 || laminatedCard(2) == 27 || laminatedCard(2) == 31 || laminatedCard(2) == 33 ||
-                  laminatedCard(2) == 35
-              ) &&
-              (laminatedCard(1) == 2 || laminatedCard(1) == 5 || laminatedCard(1) == 9 || laminatedCard(1) == 10 ||
-                  laminatedCard(1) == 11 || laminatedCard(1) == 12 || laminatedCard(1) == 14 || laminatedCard(1) == 15 ||
-                  laminatedCard(1) == 17 || laminatedCard(1) == 18 || laminatedCard(1) == 19 || laminatedCard(1) == 20 ||
-                  laminatedCard(1) == 21 || laminatedCard(1) == 22 || laminatedCard(1) == 24 || laminatedCard(1) == 25 ||
-                  laminatedCard(1) == 26 || laminatedCard(1) == 27 || laminatedCard(1) == 31 || laminatedCard(1) == 33 ||
-                  laminatedCard(1) == 35
-              ) &&
-              (laminatedCard(0) == 2 || laminatedCard(0) == 5 || laminatedCard(0) == 9 || laminatedCard(0) == 10 ||
-                  laminatedCard(0) == 11 || laminatedCard(0) == 12 || laminatedCard(0) == 14 || laminatedCard(0) == 15 ||
-                  laminatedCard(0) == 17 || laminatedCard(0) == 18 || laminatedCard(0) == 19 || laminatedCard(0) == 20 ||
-                  laminatedCard(0) == 21 || laminatedCard(0) == 22 || laminatedCard(0) == 24 || laminatedCard(0) == 25 ||
-                  laminatedCard(0) == 26 || laminatedCard(0) == 27 || laminatedCard(0) == 31 || laminatedCard(0) == 33 ||
-                  laminatedCard(0) == 35
-              )
+              laminatedCardSlotIsNegative(0) &&
+              laminatedCardSlotIsNegative(1) &&
+              laminatedCardSlotIsNegative(2)
 )
 
 achievement(
