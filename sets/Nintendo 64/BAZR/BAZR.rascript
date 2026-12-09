@@ -38,20 +38,20 @@ STAGE_TTC = 14
 STAGE_RR  = 15
 
 MAIN_STAGES = {
-	STAGE_BOB: { "map": 0x09, "stars": 0x04CDA7, "vault": 0x04CDA6, },
-	STAGE_WF : { "map": 0x18, "stars": 0x04CDA6, "vault": 0x04CDA5, },
-	STAGE_JRB: { "map": 0x28, "stars": 0x04CDA5, "vault": 0x04CDA4, },
-	STAGE_CCM: { "map": 0x05, "stars": 0x04CDA4, "vault": 0x04CDAB, },
-	STAGE_BBH: { "map": 0x04, "stars": 0x04CDAB, "vault": 0x04CDAA, },
-	STAGE_HMC: { "map": 0x07, "stars": 0x04CDAA, "vault": 0x04CDA9, },
-	STAGE_LLL: { "map": 0x16, "stars": 0x04CDA9, "vault": 0x04CDA8, },
-	STAGE_SSL: { "map": 0x08, "stars": 0x04CDA8, "vault": 0x04CDAF, },
-	STAGE_SL:  { "map": 0x0a, "stars": 0x04CDAE, "vault": 0x04CDAD, },
-	STAGE_WDW: { "map": 0x29, "stars": 0x04CDAD, "vault": 0x04CDAC, },
-	STAGE_TTM: { "map": 0x24, "stars": 0x04CDAC, "vault": 0x04CDB3, },
-	STAGE_THI: { "map": 0x0d, "stars": 0x04CDB3, "vault": 0x04CDB2, },
-	STAGE_TTC: { "map": 0x0e, "stars": 0x04CDB2, "vault": 0x04CDB1, },
-	STAGE_RR:  { "map": 0x0f, "stars": 0x04CDB1, "vault": 0x04CDB0, },
+	STAGE_BOB: { "map": 0x09, "stars": 0x04CDA7},
+	STAGE_WF : { "map": 0x18, "stars": 0x04CDA6},
+	STAGE_JRB: { "map": 0x28, "stars": 0x04CDA5},
+	STAGE_CCM: { "map": 0x05, "stars": 0x04CDA4},
+	STAGE_BBH: { "map": 0x04, "stars": 0x04CDAB},
+	STAGE_HMC: { "map": 0x07, "stars": 0x04CDAA},
+	STAGE_LLL: { "map": 0x16, "stars": 0x04CDA9},
+	STAGE_SSL: { "map": 0x08, "stars": 0x04CDA8},
+	STAGE_SL:  { "map": 0x0a, "stars": 0x04CDAE},
+	STAGE_WDW: { "map": 0x29, "stars": 0x04CDAD},
+	STAGE_TTM: { "map": 0x24, "stars": 0x04CDAC},
+	STAGE_THI: { "map": 0x0d, "stars": 0x04CDB3},
+	STAGE_TTC: { "map": 0x0e, "stars": 0x04CDB2},
+	STAGE_RR:  { "map": 0x0f, "stars": 0x04CDB1},
 }
 
 function gCurrLevelNum() => word(0x278eee)
@@ -129,7 +129,7 @@ function achDeckComplete(deck) => starsObtained() == 17 &&
     cheatRerolls() == 0 &&
     runComplete()
     
-function vault_card_collected(stage) => bit7(MAIN_STAGES[stage]["vault"])
+function vault_card_collected(stage) => bit7(MAIN_STAGES[stage]["stars"])
 
 function achVaultCardCollected(stage) => gCurrLevelNum() == MAIN_STAGES[stage]["map"] && 
     subMapID() == 1 && 
