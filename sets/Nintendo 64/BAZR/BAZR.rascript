@@ -21,6 +21,32 @@ function is_even(v) => v % 2 == 0
 function bitflag(addr,f) => bit(f%8, addr + f/8)
 function rp_num(x) => rich_presence_value("Number", x)
 
+// Pointer mask for custom memory map
+RA_MASK = 0x00FFFFFF
+
+acc_addr = (v) => v // Dummy accessor for ptr for if the pointed-to address is desired
+function ptr(base, offsets, accessor = dword)
+{
+    val = base
+    val = val & RA_MASK
+    
+    for i in range(0, length(offsets) - 1)
+    {
+        addr = val + offsets[i]
+        if (i == length(offsets) - 1)
+        {
+            val = accessor(addr)
+        }
+        else
+        {
+            val = dword(addr)
+            val = val & RA_MASK
+        }
+    }
+    
+    return val
+}
+
 STAGE_BOB =  1
 STAGE_WF  =  2
 STAGE_JRB =  3
@@ -201,49 +227,29 @@ achievement(
     trigger = achDeckComplete(STARTER_TAS)
 )
 
-/*
 achievement(
-    title = "_yoshi_deck", points = 10, type="win_condition",
+    title = "Yoshi! Yoshiii!", points = 10, type="win_condition",
     description = "Complete a run with the Yoshi Deck",
     trigger = achDeckComplete(STARTER_YOSHI)
 )
 
 achievement(
-    title = "_sonic_deck", points = 10, type="win_condition",
-    description = "Complete a run with the Sonic Deck",
-    trigger = achDeckComplete(STARTER_SONIC)
-)
-
-achievement(
-    title = "_glass_deck", points = 10, type="win_condition",
+    title = "Some Guys Have All the Luck", points = 10, type="win_condition",
     description = "Complete a run with the Glass Deck",
     trigger = achDeckComplete(STARTER_GLASS)
 )
 
 achievement(
-    title = "_dizzy_deck", points = 10, type="win_condition",
-    description = "Complete a run with the Dizzy Deck",
-    trigger = achDeckComplete(STARTER_DIZZY)
-)
-
-achievement(
-    title = "_wario_deck", points = 10, type="win_condition",
+    title = "Fat Chance! WAH HAH HAH!", points = 10, type="win_condition",
     description = "Complete a run with the Wario Deck",
     trigger = achDeckComplete(STARTER_WARIO)
 )
 
 achievement(
-    title = "_bomb_deck", points = 10, type="win_condition",
-    description = "Complete a run with the Bob-omb Deck",
-    trigger = achDeckComplete(STARTER_BOMB)
-)
-
-achievement(
-    title = "_iron_deck", points = 10, type="win_condition",
+    title = "The Hardest Deck", points = 10, type="win_condition",
     description = "Complete a run with the Iron Deck",
     trigger = achDeckComplete(STARTER_IRON)
 )
-*/
 
 achievement(
     title = "Wartime Rations", points = 3,
@@ -392,6 +398,18 @@ achievement(
               trigger_when((starsObtained() == 17 && inHubWorld() && subMapID() == 1 &&
                   prev(gCourseCompleteCoinsEqual()) == 0 && gCourseCompleteCoinsEqual() == 1)
               ) && cheatRerolls() == 0
+)
+
+function koopaRaceEndStatus() => dword(0x2a99e8)
+function riddenObject() => dword(0x297954)
+function koopaShellScaleX() => ptr(riddenObject(),[0x2c],float)
+
+achievement(
+    title = "The Big Heist", points = 5,
+    description = "Steal Koopa the Quick's shell",
+    trigger = gRunActive() == 1 && 
+    __ornext(gCurrLevelNum() == MAIN_STAGES[STAGE_BOB]["map"] || gCurrLevelNum() == MAIN_STAGES[STAGE_THI]["map"]) && 
+    koopaShellScaleX() == 1.5 && riddenObject() != 0 && prev(riddenObject()) == 0
 )
 
 NEGATIVE_CARDS = [
